@@ -79,6 +79,8 @@ new_worktree = ["ctrl+shift+y", "prefix+shift+g"]
 # (goto only reaches existing ones). prefix+shift+o avoids default prefix+o.
 # Prefix-only: Ctrl+Shift+O is ttt's outline.
 open_worktree = "prefix+shift+o"
+# D for delete. WT unbinds its default Ctrl+Shift+D (duplicate tab).
+remove_worktree = "ctrl+shift+d"
 next_workspace = ["ctrl+tab", "prefix+tab"]
 previous_workspace = ["ctrl+shift+tab", "prefix+shift+tab"]
 rename_workspace = ["ctrl+shift+r", "prefix+shift+w"]

@@ -98,6 +98,10 @@
         },
         {
             "id": "unbound",
+            "keys": "ctrl+shift+d"
+        },
+        {
+            "id": "unbound",
             "keys": "ctrl+shift+z"
         },
         {
