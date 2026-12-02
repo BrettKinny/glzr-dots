@@ -1,8 +1,16 @@
-# Text/config files → ttt inline. With reuseWindow on, ttt forwards to an already-open
-# ttt (standalone window or herdr pane) and exits at once, so yazi comes straight back.
+# Files → Microsoft Edit inline, ttt second in the `O` menu. Folders → ttt.
+# With reuseWindow on, ttt forwards to an already-open ttt (standalone window or
+# herdr pane) and exits at once, so yazi comes straight back.
 [opener]
 edit = [
+	{ run = "edit %s", block = true, desc = "Edit" },
 	{ run = "ttt %s", block = true, desc = "ttt" },
+	# Explicit --config: the profile's `fresh` wrapper doesn't apply here.
+	{ run = 'fresh --config C:/Users/brett.kinny/.glzr/fresh/config.json %s', block = true, desc = "Fresh" },
+]
+folder = [
+	{ run = "ttt %s", block = true, desc = "ttt" },
+	{ run = 'fresh --config C:/Users/brett.kinny/.glzr/fresh/config.json %s', block = true, desc = "Fresh" },
 ]
 markdown = [
 	{ run = "edamame %s", block = true, desc = "edamame" },
@@ -21,6 +29,11 @@ use = "bulk-rename"
 [[open.prepend_rules]]
 url = "*.md"
 use = ["markdown", "edit", "reveal"]
+
+# Default folder rule uses `edit`, which now leads with Microsoft Edit (files only).
+[[open.prepend_rules]]
+url = "*/"
+use = ["folder", "open", "reveal"]
 
 # git.yazi: status markers in the file list
 [[plugin.prepend_fetchers]]
