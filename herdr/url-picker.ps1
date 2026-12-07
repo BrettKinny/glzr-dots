@@ -43,6 +43,8 @@ if (-not $out -or $out.Count -lt 2) { return }
 
 $key, $target = $out[0], $out[1]
 if ($key -eq 'ctrl-y') { Set-Clipboard $target }
+# browser-viewable files → default handler (Zen), not ttt
+elseif ($target -match '\.(html?|svg|pdf)$') { Start-Process $target }
 elseif (Test-Path -LiteralPath ($target -replace '(?<=\.\w+):\d+(?::\d+)?$', '') -PathType Leaf) {
     & "$PSScriptRoot\ttt-side.ps1" -Open $target
 }
