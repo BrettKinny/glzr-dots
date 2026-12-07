@@ -90,7 +90,8 @@
     "servers": {
       "csharp": {
         "command": [
-          "C:\\Users\\brett.kinny\\.dotnet\\tools\\csharp-ls.exe"
+          "C:\\Users\\brett.kinny\\.dotnet\\tools\\roslyn-language-server.cmd",
+          "--stdio"
         ],
         "languages": {
           ".cs": "csharp"
