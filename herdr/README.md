@@ -25,7 +25,8 @@ is on the `F9` prefix.
 | `F9 Z` | Zoom pane |
 | `Ctrl+Shift+N` / `Ctrl+Shift+R` | New / rename workspace |
 | `Ctrl+Shift+Y` / `F9 Shift+O` | New worktree workspace / open on-disk worktree |
-| `F9 Shift+D` | Close workspace |
+| `Ctrl+Shift+D` / `F9 Shift+D` | Close workspace |
+| `Ctrl+Shift+Backspace` | Remove worktree (confirms first) |
 | `Ctrl+Shift+J` | Jump to latest notification's pane |
 | `Ctrl+Shift+Q` | Detach |
 | `Ctrl+Shift+U` | Pick a URL or file path from the pane |

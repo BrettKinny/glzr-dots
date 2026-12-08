@@ -79,12 +79,13 @@ new_worktree = ["ctrl+shift+y", "prefix+shift+g"]
 # (goto only reaches existing ones). prefix+shift+o avoids default prefix+o.
 # Prefix-only: Ctrl+Shift+O is ttt's outline.
 open_worktree = "prefix+shift+o"
-# D for delete. WT unbinds its default Ctrl+Shift+D (duplicate tab).
-remove_worktree = "ctrl+shift+d"
+# Worktree removal (opens confirmation). herdr cannot bind the Delete key.
+remove_worktree = "ctrl+shift+backspace"
 next_workspace = ["ctrl+tab", "prefix+tab"]
 previous_workspace = ["ctrl+shift+tab", "prefix+shift+tab"]
 rename_workspace = ["ctrl+shift+r", "prefix+shift+w"]
-close_workspace = "prefix+shift+d"
+# D = close workspace, matching Corgi. WT unbinds its default Ctrl+Shift+D (duplicate tab).
+close_workspace = ["ctrl+shift+d", "prefix+shift+d"]
 
 # Nth agent in the sidebar list. Rarely used, so prefix-only.
 focus_agent = "prefix+shift+1..9"

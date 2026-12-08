@@ -70,6 +70,7 @@ only `Ctrl+Shift` chords ttt doesn't bind and leaves `Ctrl` to ttt. `Ctrl+Alt` i
 | Split vertical / horizontal | `Ctrl+Shift+\` / `Ctrl+Shift+-` |
 | Zoom pane / new workspace | `F9 Z` / `Ctrl+Shift+N` |
 | New worktree workspace / open on-disk worktree | `Ctrl+Shift+Y` / `F9 Shift+O` |
+| Close workspace / remove worktree | `Ctrl+Shift+D` / `Ctrl+Shift+Backspace` |
 | Pick URL / file path (Windows): files open in side ttt, else the ttt window | `Ctrl+Shift+U` |
 
 `F9` remains the Herdr recovery prefix, and every command still answers to its
