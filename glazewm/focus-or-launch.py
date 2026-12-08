@@ -13,14 +13,28 @@ import websockets
 URI = "ws://127.0.0.1:6123"
 
 
+def find_window(node, process):
+    if node.get("type") == "window" and node.get("processName", "").lower() == process:
+        return node
+    for child in node.get("children", []):
+        win = find_window(child, process)
+        if win:
+            return win
+    return None
+
+
 async def focus_existing(process):
     async with websockets.connect(URI) as ws:
-        await ws.send("query windows")
+        await ws.send("query workspaces")
         data = json.loads(await ws.recv()).get("data") or {}
-        win = next((w for w in data.get("windows", [])
-                    if w.get("processName", "").lower() == process.lower()), None)
+        workspace, win = next(
+            ((ws_, w) for ws_ in data.get("workspaces", [])
+             if (w := find_window(ws_, process.lower()))), (None, None))
         if not win:
             return False
+        # focus --container-id doesn't switch workspace
+        await ws.send(f"command focus --workspace {workspace['name']}")
+        await ws.recv()
         # focus alone leaves a minimized window minimized
         if win.get("state", {}).get("type") == "minimized":
             await ws.send(f"command --id {win['id']} toggle-minimized")
