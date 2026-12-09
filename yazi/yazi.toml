@@ -15,6 +15,10 @@ folder = [
 markdown = [
 	{ run = "edamame %s", block = true, desc = "edamame" },
 ]
+# zen.exe not on PATH; `start` resolves it via App Paths.
+browser = [
+	{ run = 'start "" zen %s', orphan = true, desc = "Zen" },
+]
 
 # Bulk rename reads the list back when the editor exits; a forwarding ttt exits at
 # once, so nothing would be renamed. Force a private instance.
@@ -25,6 +29,10 @@ block = true
 [[open.prepend_rules]]
 url = "bulk-rename.txt"
 use = "bulk-rename"
+
+[[open.prepend_rules]]
+url = "*.{html,htm}"
+use = ["browser", "edit", "reveal"]
 
 [[open.prepend_rules]]
 url = "*.md"
