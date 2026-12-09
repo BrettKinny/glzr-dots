@@ -363,6 +363,7 @@ if ($env:WT_SESSION) {
 #region ask  ->  one-shot Claude (haiku) straight into the terminal
 # `ask "how do I ..."`        chat mode: no tools, general knowledge, fastest
 # `ask -f "what does X do"`   file mode: read-only Read/Glob/Grep over the cwd
+# `ask -w "latest X version"` web mode: WebSearch/WebFetch only, slower (~10s)
 # `git diff | ask "explain"`  anything piped in is appended as context
 # `ask` (no question)         prompts for it raw: any punctuation, no quoting
 # `-Raw`                      plain streaming, no glow
@@ -378,6 +379,7 @@ function ask {
     [CmdletBinding()]
     param(
         [Alias('f')][switch]$Files,
+        [Alias('w')][switch]$Web,
         [switch]$Raw,
         [Alias('m')][Parameter(DontShow)][string]$Model = 'haiku',
         [Parameter(ValueFromPipeline, DontShow)][string]$InputObject,
@@ -392,8 +394,9 @@ function ask {
         # Read-Host bypasses the parser, so ' " $ & | ; ( need no quoting
         if (-not $q) { $q = (Read-Host 'ask').Trim() }
         if (-not $q) {
-            Write-Host 'usage: ask [-f] [-m <model>] "your question"' -ForegroundColor Yellow
+            Write-Host 'usage: ask [-f | -w] [-m <model>] "your question"' -ForegroundColor Yellow
             Write-Host '       -f  search the files in the current folder for the answer' -ForegroundColor DarkGray
+            Write-Host '       -w  search the web for the answer' -ForegroundColor DarkGray
             return
         }
         if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
@@ -425,6 +428,13 @@ function ask {
                 '--disallowed-tools', 'Edit', 'Write', 'Bash', 'WebFetch', 'WebSearch'
                 '--append-system-prompt', ($terse + ' Answer from the files in this directory and ' +
                     'cite path:line. If the files do not answer it, say so rather than guessing.')
+            )
+        } elseif ($Web) {
+            $cmd += @(
+                '--tools', 'WebSearch,WebFetch'
+                '--allowed-tools', 'WebSearch', 'WebFetch'
+                '--system-prompt', ($terse + ' Search the web for anything that depends on ' +
+                    'current facts and cite the source URL.')
             )
         } else {
             # --tools "" disables every tool, so the default system prompt (all the
