@@ -69,7 +69,7 @@ next_tab = ["ctrl+shift+period", "ctrl+>", "prefix+n"]
 # WT cannot encode Ctrl+Shift+digit, so it sends prefix+digit instead.
 switch_tab = ["ctrl+shift+1..9", "prefix+1..9"]
 rename_tab = "prefix+shift+t"
-close_tab = "prefix+shift+x"
+close_tab = ["ctrl+shift+w", "prefix+shift+x"]
 
 # Ctrl+Tab cycles workspaces, same chord as Zen's vertical tabs.
 new_workspace = ["ctrl+shift+n", "prefix+shift+n"]
@@ -103,7 +103,7 @@ swap_pane_up = "prefix+shift+k"
 swap_pane_right = "prefix+shift+l"
 
 # Pane lifecycle and layout. Zoom is rare enough to live on the prefix alone.
-close_pane = ["ctrl+shift+w", "prefix+x"]
+close_pane = "prefix+x"
 split_vertical = ["ctrl+shift+backslash", "prefix+v"]
 split_horizontal = ["ctrl+shift+minus", "prefix+minus"]
 zoom = "prefix+z"

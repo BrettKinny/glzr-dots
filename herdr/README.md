@@ -12,7 +12,8 @@ is on the `F9` prefix.
 
 | Binding | Action |
 |---|---|
-| `Ctrl+Shift+T` / `Ctrl+Shift+W` | New tab / close pane |
+| `Ctrl+Shift+T` / `Ctrl+Shift+W` | New tab / close tab |
+| `F9 X` | Close pane |
 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / previous workspace |
 | `Ctrl+Alt+←` / `Ctrl+Alt+→` | Focus pane left / right |
 | `Ctrl+Shift+1..9` | Select tab |

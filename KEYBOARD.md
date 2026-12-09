@@ -58,7 +58,7 @@ only `Ctrl+Shift` chords ttt doesn't bind and leaves `Ctrl` to ttt. `Ctrl+Alt` i
 
 | Action | Shortcut |
 | --- | --- |
-| New tab / close pane | `Ctrl+Shift+T` / `Ctrl+Shift+W` |
+| New tab / close tab / close pane | `Ctrl+Shift+T` / `Ctrl+Shift+W` / `F9 X` |
 | Next / previous workspace (same chord as Zen's tabs) | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
 | Next / previous tab | `Ctrl+Shift+.` / `Ctrl+Shift+,` · `F9 N` / `F9 P` |
 | Select tab / focus agent | `Ctrl+Shift+1..9` / `F9 Shift+1..9` |
