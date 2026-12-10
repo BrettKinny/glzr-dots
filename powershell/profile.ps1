@@ -282,6 +282,7 @@ Set-Alias -Name ex -Value y
 Set-Alias -Name lj -Value lazyjira
 Set-Alias -Name e -Value edit
 Set-Alias -Name g -Value git
+Set-Alias -Name ed -Value edamame
 
 # Microsoft Edit v2.0 (winget) instead of the older System32 edit.exe.
 # $editExe is resolved in the $EDITOR region at the top of this file.
