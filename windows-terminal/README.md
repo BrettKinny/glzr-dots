@@ -25,6 +25,9 @@ applications (such as VIM)". The unbound key falls through to the app.
 
 Terminal clipboard stays on `Ctrl+Shift+C` / `Ctrl+Shift+V`.
 
+`copyOnSelect` is on: a mouse selection lands on the clipboard, matching foot's
+`selection-target=both` on Omarchy.
+
 WT drops `Ctrl+digit` and `Ctrl+Shift+digit` chords before the app sees them: the VT input encoding has
 no representation for them (microsoft/terminal#7746). A `sendInput` action translates:
 
