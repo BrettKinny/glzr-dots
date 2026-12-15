@@ -105,7 +105,7 @@ Defaults, plus:
 | New tab / close tab (quits on the last) | `Ctrl+T` / `Ctrl+W` |
 | lazygit / shell in this folder (pwsh on Windows, bash on Omarchy) | `Ctrl+G` / `!` |
 | Maximise / restore the preview | `T` |
-| Hide / show the parent pane | `Ctrl+B` |
+| Hide / show the parent pane (remembered across restarts) | `Ctrl+B` |
 | Scroll the preview | `Shift+↑/↓` (or `K`/`J`) |
 | Go to Work Notes / dev / OneDrive (Windows) | `g w` / `g v` / `g o` |
 | Copy selection as files (paste into Outlook, Teams, Explorer) — Windows | `Mod+C` (`Ctrl+Insert`) |

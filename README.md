@@ -298,8 +298,8 @@ cmd /c mklink /J "$env:APPDATA\yazi\config" "$env:USERPROFILE\.glzr\yazi"
 Previews use ffmpeg, 7zip, jq, poppler, fd, ripgrep, fzf, zoxide, ImageMagick (all winget).
 
 - `keymap.toml`: <kbd>Ctrl</kbd>+<kbd>W</kbd> close tab, <kbd>Ctrl</kbd>+<kbd>G</kbd> lazygit, `!` pwsh, <kbd>Ctrl</kbd>+<kbd>Insert</kbd> (= <kbd>Alt</kbd>+<kbd>C</kbd>) copy selection as a file-drop list.
-  `T` maximises the preview (`toggle-pane.yazi`).
-- `git.yazi` (status markers) + `toggle-pane.yazi`: `ya pkg install` after cloning restores them from `package.toml`.
+  `T` maximises the preview and <kbd>Ctrl</kbd>+<kbd>B</kbd> hides/shows the parent pane (`remember-pane.yazi`, so hidden panes are remembered across restarts; state in `%APPDATA%\yazi\state\remember-pane`).
+- `git.yazi` (status markers) + `remember-pane.yazi`: `ya pkg install` after cloning restores them from `package.toml`.
 - `plugins/folder-rules.yazi` (local): Downloads sorts newest first with dates; previous sort and linemode come back on leaving.
 - `plugins/glow.yazi` (local): markdown preview via glow. Not `piper.yazi`, which needs `sh` on PATH.
 
