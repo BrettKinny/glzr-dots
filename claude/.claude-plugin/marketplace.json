@@ -1,0 +1,5 @@
+{
+  "name": "glzr",
+  "owner": { "name": "BrettKinny" },
+  "plugins": [{ "name": "md-polish", "source": "./md-polish" }]
+}
