@@ -50,6 +50,21 @@ Windows**.
 
 These send universal clipboard chords, so they work in terminals and GUI apps.
 
+## Shell line editing (pwsh on Windows, bash + ble.sh on Omarchy)
+
+| Action | Shortcut |
+| --- | --- |
+| Accept grey suggestion / one word of it | `→` / `Ctrl+→` |
+| Completion menu, then move through it | `Tab`, then `Tab` / `Shift+Tab` / arrows |
+| History matching what's typed | `↑` / `↓` |
+| Fuzzy history / files | `Ctrl+R` / `Ctrl+T` |
+| Run a pasted or multi-line command | `Ctrl+J` (`Enter` adds a line) |
+| Toggle list view | `F2` |
+
+A one-line command still runs on `Enter`. A multi-line paste waits for `Ctrl+J`
+on both systems. On bash, `F2` turns on the auto-shown completion list (the closest
+ble.sh has to PowerShell's prediction ListView).
+
 ## Herdr
 
 ttt runs inside Herdr panes and there is no pass-through, so Herdr takes

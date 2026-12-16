@@ -88,6 +88,32 @@ if ($editorTarget -and (-not $env:EDITOR -or $env:EDITOR -eq 'edit' -or $env:EDI
 #     stay above the starship region.
 if (Get-Module PSReadLine) {
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+    # Enter works like ble.sh on Omarchy: a pasted block never runs on its own.
+    # Windows Terminal pastes as keystrokes (PSReadLine has no bracketed paste), so
+    # an Enter with more keys already queued is part of a paste -> new line. Once
+    # the buffer is multi-line, Enter keeps adding lines and Ctrl+J runs it all.
+    # A typed single-line command still runs on Enter.
+    # PSReadLine drains the console into its private _queuedKeys before handlers
+    # run, so [Console]::KeyAvailable is false mid-paste (tested PSReadLine 2.4.5);
+    # peek at the queue, and fall back to KeyAvailable if a release renames it.
+    # Side effect: type-ahead (Enter then more keys while a command is still
+    # running) also lands as one multi-line buffer -> Ctrl+J.
+    $script:__psrlFlags  = [Reflection.BindingFlags]'NonPublic,Static,Instance'
+    $script:__psrlSelf   = [Microsoft.PowerShell.PSConsoleReadLine].GetField('_singleton', $script:__psrlFlags)
+    $script:__psrlQueued = [Microsoft.PowerShell.PSConsoleReadLine].GetField('_queuedKeys', $script:__psrlFlags)
+    Set-PSReadLineKeyHandler -Key Enter -BriefDescription AcceptOrNewline -Description 'Run a one-line command; add a line in a paste or multi-line buffer (Ctrl+J runs)' -ScriptBlock {
+        $line = $null; $cursor = $null
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        $pasting = $false
+        try { $pasting = $script:__psrlQueued.GetValue($script:__psrlSelf.GetValue($null)).Count -gt 0 } catch { }
+        if (-not $pasting) { try { $pasting = [Console]::KeyAvailable } catch { } }
+        if ($pasting -or $line.Contains("`n")) {
+            [Microsoft.PowerShell.PSConsoleReadLine]::AddLine()
+        } else {
+            [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+        }
+    }
+    Set-PSReadLineKeyHandler -Chord Ctrl+j -Function AcceptLine
     # CompletionPredictor supplies the "Plugin" half of HistoryAndPlugin
     # (tab-completion-based suggestions, not just history). Same no-ListAvailable
     # reasoning as PSFzf below: just try the import.
