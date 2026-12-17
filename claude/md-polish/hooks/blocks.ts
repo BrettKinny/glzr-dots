@@ -26,41 +26,7 @@ const plain = (text: string) =>
     .replace(/\t/g, ' ')
 
 const closes = (marker: string, indented: boolean) =>
-  new RegExp(`^${indented ? '[ \\t]*' : ''}${marker[0]}{${marker.length},}[ \\t\\r]*$`)
-
-// a code span is matched first so bold marks either side of one are never paired up;
-// bold holding a link, an escape or nested emphasis is left alone: a code span would show it raw
-const BOLD = /(`+)[^`\n]*\1|\*\*([^\s*`[\]\\](?:[^*`[\]\\\n]*[^\s*`[\]\\])?)\*\*/g
-
-// the engine has no colour for bold, but draws a code span inside bold as bold + the code colour
-export const tintBold = (md: string): string => {
-  let fence: RegExp | null = null
-
-  return md
-    .split('\n')
-    .map(line => {
-      if (fence) {
-        if (fence.test(line)) {
-          fence = null
-        }
-
-        return line
-      }
-
-      const open = /^[ \t]*(`{3,}|~{3,})/.exec(line)
-
-      if (open) {
-        fence = closes(open[1] ?? '```', true)
-
-        return line
-      }
-
-      return line.replace(BOLD, (match, _ticks, inner?: string) =>
-        inner === undefined ? match : `**\`${inner}\`**`,
-      )
-    })
-    .join('\n')
-}
+  new RegExp(`^${indented ? '[ \\t]*' : ''}${marker[0]}{${marker.length},}[ \\t]*$`)
 
 export const parse = (raw: string): Block[] => {
   const lines = clean(raw).split('\n')
