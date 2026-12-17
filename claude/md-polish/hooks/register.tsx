@@ -10,6 +10,9 @@ const ALERT_COLOR = {
   CAUTION: 'error',
 } as const
 
+// keep in step with maxProseWidth in settings.json: the engine's cap doesn't reach a hook's own tree
+const PROSE_WIDTH = 100
+
 export const register: Register = on => {
   on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
     // a hook's own tree drops the engine's summary mark
@@ -27,13 +30,21 @@ export const register: Register = on => {
     const { Box, Text, Code, Markdown } = $.ui.resolve(e)
     const columns = e.viewport?.columns ?? 80
     const rule = '─'.repeat(Math.max(10, Math.min(columns - 6, 80)))
+    const prose = Math.max(20, Math.min(columns - 4, PROSE_WIDTH))
 
     const body = (
       <Box flexDirection="column" gap={1} flexGrow={1} flexShrink={1}>
         {blocks.map(b => {
           switch (b.kind) {
             case 'md':
-              return <Markdown text={b.text} />
+              // tables keep the full width, as the engine's own cap leaves them
+              return /^[ \t]*\|/m.test(b.text) ? (
+                <Markdown text={b.text} />
+              ) : (
+                <Box width={prose}>
+                  <Markdown text={b.text} />
+                </Box>
+              )
 
             case 'heading':
               if (b.level === 1) {
@@ -94,7 +105,13 @@ export const register: Register = on => {
               const color = b.label ? ALERT_COLOR[b.label] : 'subtle'
 
               return (
-                <Box flexDirection="column" borderStyle="round" borderColor={color} paddingX={1}>
+                <Box
+                  flexDirection="column"
+                  borderStyle="round"
+                  borderColor={color}
+                  paddingX={1}
+                  width={prose}
+                >
                   {b.label ? (
                     <Text color={color} weight="bold">
                       {b.label}
