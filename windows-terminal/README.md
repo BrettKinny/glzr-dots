@@ -77,6 +77,23 @@ $live = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\Loca
 WT also **reformats and re-orders** the file when its UI saves, so expect noisy
 diffs after touching settings through the UI rather than by hand.
 
+## Fonts
+
+Text settings depend on fonts that aren't tracked here. Install per-user from the
+Nerd Fonts `FiraCode.zip` release (v3.4.0 used):
+
+- Faces: `FiraCodeNerdFont-{Regular,Light,Medium,Retina,SemiBold}.ttf`
+- **No Bold, on purpose.** WT hard-codes bold text to weight 700 (`AtlasEngine.cpp`).
+  With no Bold face it resolves to SemiBold: a lighter bold. Installing Bold makes
+  bold heavier again
+- Don't remove SemiBold as well: Windows then fakes bold from a lighter face
+- `"weight": 450` = Retina face. Missing → silent fallback to Regular
+- `"intenseTextStyle": "all"` → bold drawn in a heavier font (default `bright` changes
+  no weight)
+- `"antialiasingMode": "cleartype"` only renders at opacity 100. Any translucency →
+  WT falls back to grayscale (`AtlasEngine.api.cpp`), hence no `opacity` key
+- Font changes need every WT window closed: one process serves all windows
+
 ## Note on `$schema`
 
 The tracked file keeps WT's `"$schema": "https://aka.ms/terminal-profiles-schema"`,
