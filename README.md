@@ -135,7 +135,8 @@ Then launch GlazeWM. It starts the autotile and clipboard scripts automatically 
 ├── claude/
 │   ├── .claude-plugin/marketplace.json  # local Claude Code plugin marketplace (`glzr`)
 │   ├── keybindings.json  # tracked copy: deploy to ~/.claude/keybindings.json
-│   └── md-polish/       # mod: scannable assistant replies (headings, callouts, framed code)
+│   ├── md-polish/       # mod: scannable assistant replies (headings, callouts, framed code)
+│   └── README.md        # plugin install, matching settings, keybindings copy
 ├── herdr/
 │   ├── config.toml      # native Ctrl application bindings; F12 prefix fallbacks
 │   └── README.md        # binding reference + HERDR_CONFIG_PATH setup
