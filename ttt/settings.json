@@ -90,7 +90,7 @@
     "servers": {
       "csharp": {
         "command": [
-          "C:\\Users\\brett.kinny\\.dotnet\\tools\\roslyn-language-server.cmd",
+          "roslyn-language-server",
           "--stdio"
         ],
         "languages": {
@@ -99,7 +99,7 @@
       },
       "markdown": {
         "command": [
-          "C:\\Users\\brett.kinny\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Artempyanykh.Marksman_Microsoft.Winget.Source_8wekyb3d8bbwe\\marksman.exe",
+          "marksman",
           "server"
         ]
       }

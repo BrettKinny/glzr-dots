@@ -6,11 +6,11 @@ edit = [
 	{ run = "edit %s", block = true, desc = "Edit" },
 	{ run = "ttt %s", block = true, desc = "ttt" },
 	# Explicit --config: the profile's `fresh` wrapper doesn't apply here.
-	{ run = 'fresh --config C:/Users/brett.kinny/.glzr/fresh/config.json %s', block = true, desc = "Fresh" },
+	{ run = 'fresh --config "%USERPROFILE%\.glzr\fresh\config.json" %s', block = true, desc = "Fresh" },
 ]
 folder = [
 	{ run = "ttt %s", block = true, desc = "ttt" },
-	{ run = 'fresh --config C:/Users/brett.kinny/.glzr/fresh/config.json %s', block = true, desc = "Fresh" },
+	{ run = 'fresh --config "%USERPROFILE%\.glzr\fresh\config.json" %s', block = true, desc = "Fresh" },
 ]
 markdown = [
 	{ run = "edamame %s", block = true, desc = "edamame" },

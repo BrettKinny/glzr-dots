@@ -2,6 +2,10 @@
 
 <sub>\* Omarchy is ofcouse Linux; this recreates the experience on Windows with [GlazeWM](https://github.com/glzr-io/glazewm) + a top bar that's either the [Command Palette](https://learn.microsoft.com/en-us/windows/powertoys/command-palette/overview) Dock (default) or [Zebar](https://github.com/glzr-io/zebar).</sub>
 
+> [!NOTE]
+> **This is a template, not my live config.** Start your own setup from it: **Use this template**, fork or clone, then make it yours.
+> It gets occasional updates, not every change I make to my own setup.
+
 **A faithful port of the [Omarchy](https://omarchy.org/) tiling-WM experience to Windows.** If you've used Omarchy (or Hyprland), your muscle memory works here: same keybinding layout, same workflow, same dwindle autotiling, just with `Alt` standing in for `Super` (Windows reserves it).
 
 > Lives at `%USERPROFILE%\.glzr` (the default config path for both tools), so the repo *is* the config. No symlinks, no bootstrap script.

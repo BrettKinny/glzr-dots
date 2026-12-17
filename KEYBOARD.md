@@ -39,7 +39,7 @@ Windows**.
 | Messaging | `Mod+Shift+G` | Signal | Teams |
 | AI | `Mod+Shift+A` | Gemini | Gemini |
 | Daily brief | `Mod+Shift+D` | — | Start Menu `Daily Brief.lnk` hotkey |
-| Jira issue (key, number → MMS, or search) | `Mod+Shift+J` | — | Jira jump (CmdPal ext, ~/dev/JiraJump) |
+| Jira issue (key, number → default project, or search) | `Mod+Shift+J` | — | Jira jump (CmdPal ext, ~/dev/JiraJump) |
 
 ## Clipboard
 
