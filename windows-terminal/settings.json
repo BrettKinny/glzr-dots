@@ -313,6 +313,7 @@
     ],
     "profiles": {
         "defaults": {
+            "antialiasingMode": "cleartype",
             "colorScheme": "One Half Dark",
             "experimental.retroTerminalEffect": false,
             "font": {
