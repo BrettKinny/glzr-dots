@@ -68,7 +68,7 @@ export const register: Register = on => {
               }
 
               return b.level === 3 ? (
-                <Text color="suggestion" weight="bold">
+                <Text color="cyan" weight="bold">
                   {b.text}
                 </Text>
               ) : (
