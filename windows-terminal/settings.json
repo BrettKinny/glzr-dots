@@ -321,6 +321,10 @@
                 "size": 14
             },
             "intenseTextStyle": "all",
+            "unfocusedAppearance": {
+                "opacity": 85,
+                "useAcrylic": true
+            },
             "useAcrylic": true
         },
         "list": [

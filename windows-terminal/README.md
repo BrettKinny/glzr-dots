@@ -92,6 +92,7 @@ Nerd Fonts `Lilex.zip` release (v3.4.0 used):
   no weight)
 - `"antialiasingMode": "cleartype"` only renders at opacity 100. Any translucency →
   WT falls back to grayscale (`AtlasEngine.api.cpp`), hence no `opacity` key
+- `unfocusedAppearance` → 85% acrylic on unfocused windows only (grayscale there)
 - Font changes need every WT window closed: one process serves all windows
 
 ## Note on `$schema`
