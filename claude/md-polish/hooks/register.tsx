@@ -1,6 +1,6 @@
 import type { Register } from 'claude-code'
 
-import { parse } from './blocks'
+import { parse, tintBold } from './blocks'
 
 const ALERT_COLOR = {
   NOTE: 'suggestion',
@@ -12,16 +12,24 @@ const ALERT_COLOR = {
 
 export const register: Register = on => {
   on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
-    // a hook's own tree drops the engine's summary mark
-    if (e.surface !== 'terminal' || e.props.isSummary) {
+    // other surfaces draw a code span as a chip, so the bold tint is the terminal's alone
+    if (e.surface !== 'terminal') {
       return next(e)
     }
 
-    const blocks = parse(e.props.text)
+    const text = tintBold(e.props.text)
+    const asEngine = () => next(text === e.props.text ? e : { ...e, props: { ...e.props, text } })
 
-    // nothing to restyle: leave the row exactly as the engine draws it
+    // a hook's own tree drops the engine's summary mark
+    if (e.props.isSummary) {
+      return asEngine()
+    }
+
+    const blocks = parse(text)
+
+    // no blocks to restyle: the engine draws the row, bold tinted
     if (blocks.every(b => b.kind === 'md')) {
-      return next(e)
+      return asEngine()
     }
 
     const { Box, Text, Code, Markdown } = $.ui.resolve(e)
