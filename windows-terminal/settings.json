@@ -317,22 +317,8 @@
             "colorScheme": "One Half Dark",
             "experimental.retroTerminalEffect": false,
             "font": {
-                "face": "FiraCode Nerd Font",
-                "features": {
-                    "cv02": 1,
-                    "cv14": 1,
-                    "cv25": 1,
-                    "cv26": 1,
-                    "cv28": 1,
-                    "cv32": 1,
-                    "ss02": 1,
-                    "ss03": 1,
-                    "ss05": 1,
-                    "ss07": 1,
-                    "ss09": 1
-                },
-                "size": 14,
-                "weight": 450
+                "face": "Lilex Nerd Font",
+                "size": 14
             },
             "intenseTextStyle": "all",
             "useAcrylic": true
