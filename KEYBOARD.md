@@ -111,6 +111,12 @@ Inside a Herdr pane, `Ctrl+Tab` / `Ctrl+Shift+Tab` go to Herdr; cycle ttt tabs w
 | Terminal / bottom panel / menu bar / File menu | `` Ctrl+` `` / `Ctrl+J` / `F10` / `Ctrl+F10` |
 | Delete line | `Ctrl+Shift+K` |
 
+## Claude Code
+
+| Action | Shortcut |
+| --- | --- |
+| Copy last reply (`/copy`; picker if it has boxes or code) | `Ctrl+Shift+C` |
+
 ## yazi
 
 Defaults, plus:

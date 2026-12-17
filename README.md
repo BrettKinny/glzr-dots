@@ -134,6 +134,7 @@ Then launch GlazeWM. It starts the autotile and clipboard scripts automatically 
 │   └── README.md        # the three-layer keyboard grammar + why it's passed with --config
 ├── claude/
 │   ├── .claude-plugin/marketplace.json  # local Claude Code plugin marketplace (`glzr`)
+│   ├── keybindings.json  # tracked copy: deploy to ~/.claude/keybindings.json
 │   └── md-polish/       # mod: scannable assistant replies (headings, callouts, framed code)
 ├── herdr/
 │   ├── config.toml      # native Ctrl application bindings; F12 prefix fallbacks
