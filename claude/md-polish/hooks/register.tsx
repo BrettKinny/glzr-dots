@@ -27,14 +27,14 @@ export const register: Register = on => {
       return next(e)
     }
 
-    const { Box, Text, Code, Markdown } = $.ui.resolve(e)
+    const { Box, Text, Code, Markdown, Button } = $.ui.resolve(e)
     const columns = e.viewport?.columns ?? 80
     const rule = '─'.repeat(Math.max(10, Math.min(columns - 6, 80)))
     const prose = Math.max(20, Math.min(columns - 4, PROSE_WIDTH))
 
     const body = (
       <Box flexDirection="column" gap={1} flexGrow={1} flexShrink={1}>
-        {blocks.map(b => {
+        {blocks.map((b, i) => {
           switch (b.kind) {
             case 'md':
               // tables keep the full width, as the engine's own cap leaves them
@@ -104,22 +104,45 @@ export const register: Register = on => {
             case 'quote': {
               const color = b.label ? ALERT_COLOR[b.label] : 'subtle'
 
+              // a mouse copy picks up the side borders, so the button copies the source text
               return (
-                <Box
-                  flexDirection="column"
-                  borderStyle="round"
-                  borderColor={color}
-                  paddingX={1}
-                  width={prose}
-                >
-                  {b.label ? (
-                    <Text color={color} weight="bold">
-                      {b.label}
-                    </Text>
+                <Box width={prose}>
+                  <Box
+                    flexDirection="column"
+                    borderStyle="round"
+                    borderColor={color}
+                    paddingX={1}
+                    width={prose}
+                  >
+                    {b.label ? (
+                      <Text color={color} weight="bold">
+                        {b.label}
+                      </Text>
+                    ) : (
+                      ''
+                    )}
+                    {b.text ? <Markdown text={b.text} /> : ''}
+                  </Box>
+                  {b.text ? (
+                    <Box position="absolute" top={0} right={2}>
+                      <Button
+                        key={`copy:${i}`}
+                        plain
+                        dimColor
+                        onPress={async press => {
+                          const { isCopied } = await $.ui.copy({
+                            text: b.text,
+                            surface: press.surface,
+                          })
+                          $.ui.toast(isCopied ? 'Copied' : 'Copy failed')
+                        }}
+                      >
+                        {' copy '}
+                      </Button>
+                    </Box>
                   ) : (
                     ''
                   )}
-                  {b.text ? <Markdown text={b.text} /> : ''}
                 </Box>
               )
             }

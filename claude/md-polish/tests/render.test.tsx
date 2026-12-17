@@ -57,3 +57,19 @@ test('a plain reply is left to the engine', async ($, on) => {
   expect((await ui.find({ type: 'Text' }))?.text).toBe('engine')
   await ui.unmount()
 })
+
+test('the copy button on a quote copies its text without borders', async ($, on) => {
+  const copied: string[] = []
+
+  on('ui.copy', ($, e) => {
+    copied.push(e.text)
+
+    return { value: { isCopied: true } }
+  })
+
+  const ui = await $.ui.mount(row('> First line.\n>\n> Second line.'))
+
+  await ui.press({ key: 'copy:0' })
+  expect(copied).toEqual(['First line.\n\nSecond line.'])
+  await ui.unmount()
+})
