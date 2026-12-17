@@ -322,7 +322,7 @@
             },
             "intenseTextStyle": "all",
             "unfocusedAppearance": {
-                "opacity": 85,
+                "opacity": 80,
                 "useAcrylic": true
             },
             "useAcrylic": true
