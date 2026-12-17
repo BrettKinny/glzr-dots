@@ -333,6 +333,7 @@
                 "size": 14,
                 "weight": "normal"
             },
+            "intenseTextStyle": "all",
             "opacity": 85,
             "useAcrylic": true
         },
